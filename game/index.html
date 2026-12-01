@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Vale — a survival game</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; background: #101a12;
+    overflow: hidden; font-family: Georgia, 'Times New Roman', serif;
+  }
+  #wrap {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 40%, #1d2f1e 0%, #0d150e 70%);
+  }
+  canvas {
+    display: block; width: min(1280px, 100vw); height: min(800px, 100vh);
+    aspect-ratio: 1280 / 800; background: #233d26; border-radius: 6px;
+    box-shadow: 0 0 60px rgba(0,0,0,.7), 0 0 0 1px rgba(214,178,106,.25);
+    cursor: crosshair;
+  }
+  #fallback {
+    position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+    color: #e8d9a8; text-align: center; padding: 2em;
+  }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="800"></canvas></div>
+<div id="fallback"><p>Emberfall Vale needs JavaScript and a canvas-capable browser.</p></div>
+<script type="module" src="./src/main.js"></script>
+<script>
+  if (!window.HTMLCanvasElement) document.getElementById('fallback').style.display = 'flex';
+</script>
+</body>
+</html>
